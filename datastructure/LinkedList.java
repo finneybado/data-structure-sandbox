@@ -121,7 +121,34 @@ public class LinkedList{
     }
 
     public T removeNode(int index){
+        if (index >= 0 && size()> index){
+            Node<T> firstTracker = null;
+            if(index ==0 ){
+                firstTracker = getHead();
+                setHead(firstTracker.getNext());
+                return firstTracker.getData();
+            }else{
 
+                Node<T> secondTracker = null;
+                firstTracker = getHead();
+
+                for(int _ =1;_<index+1;_++){
+                    secondTracker = firstTracker;
+                    firstTracker=firstTracker.getNext();
+                }
+                if (firstTracker.getNext()==null){
+                    secondTracker.setNext(null);
+                    return firstTracker.getData();
+                }else{
+                    secondTracker.setNext(firstTracker.getNext());
+                    firstTracker.setNext(null);
+                    return firstTracker.getData();
+                }
+
+            }
+        }else{
+            System.out.println(">>invalid index : out of bounds");
+        }
     }
 
     public void display(){
