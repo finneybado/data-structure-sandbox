@@ -157,14 +157,14 @@ public class LinkedList{
             System.out.println("[NIL]");
         }else if (size()==1){
             System.out.println("[" + head.getData.toString() +"]");
-    }else{
-        Node<T> tracker = head;
-        System.out.print("[" + tracker.getData.toString() +"]");
-        for (int _= 1;_<size();_++){
-            tracker = tracker.getNext();
-            System.out.print("->(" + tracker.getData.toString() +")");
+        }else{
+            Node<T> tracker = head;
+            System.out.print("[" + tracker.getData.toString() +"]");
+            for (int _= 1;_<size();_++){
+                tracker = tracker.getNext();
+                System.out.print("->(" + tracker.getData.toString() +")");
+                }
         }
-    }
     }
 
 
